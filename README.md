@@ -1,32 +1,48 @@
-# Ejercicios Programación II
+# Sistema de Gestión Académica y Planificación de Rutas
 
-Soluciones en Java de:
-- Arreglos: ejercicios 7, 8, 9, 10, 11, 12 y 13.
-- Matrices: ejercicios 17, 18, 19, 20, 21, 22 y 24.
+Proyecto base para Programación III.
 
-Los ejercicios que manejan muchos datos generan los valores automáticamente con `Random`.
+## Tecnologías
+- Java 17, Spring Boot 3.4.2 y Maven.
+- MongoDB mediante Spring Data MongoDB.
+- Python 3 para implementaciones complementarias de arreglos y matrices.
 
-## Requisito de arreglos con `new`
+## Requisitos previos
+- JDK 17 o superior.
+- Maven 3.9 o superior.
+- MongoDB local o una URI de MongoDB Atlas.
 
-Los programas usan la creación dinámica de arreglos, por ejemplo:
+## Ejecutar
+1. Inicie MongoDB.
+2. Entre a `backend/`.
+3. Ejecute `mvn spring-boot:run`.
+4. La API queda disponible en `http://localhost:8080`.
 
-```java
-int[] arreglo = new int[10];
-int[][] matriz = new int[3][3];
+También puede configurar `MONGODB_URI` con la URI de su instancia.
+
+## Endpoints iniciales
+- `POST /api/estudiantes`
+- `GET /api/estudiantes`
+- `GET /api/estudiantes/{id}`
+- `DELETE /api/estudiantes/{id}`
+
+Ejemplo de JSON para registrar:
+```json
+{
+  "id": "2024001",
+  "nombre": "Ana Maria Gomez",
+  "email": "ana.gomez@universidad.edu",
+  "semestre": 3
+}
 ```
 
-## Ejecución
+## Estado
+Esta es la primera base ejecutable del proyecto, no la entrega final completa.
+Faltan por integrar y probar las funcionalidades de materias, prerrequisitos,
+inscripciones, colas persistentes, batch CSV, reportes, deshacer/rehacer,
+navegación de reportes, documentación UML y manual de usuario.
 
-Cada archivo contiene su propio método `main`. Desde una terminal, por ejemplo:
-
-```bash
-javac src/arreglos/Ejercicio07.java
-java -cp src arreglos.Ejercicio07
-```
-
-Para matrices:
-
-```bash
-javac src/matrices/Ejercicio17.java
-java -cp src matrices.Ejercicio17
-```
+## Nota académica
+El PDF del curso exige arreglos/matrices nativos de Java y además menciona
+código Python para arreglos y matrices. Por eso se incluyen implementaciones
+complementarias en Python sin sustituir las estructuras Java requeridas.
